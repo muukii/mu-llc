@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101110">
+  <title>Mu LLC — Company Profile</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header>Mu LLC<span>Company Profile</span></header>
+  <main>
+    <button aria-pressed="true"><strong>Mu<span> LLC</span></strong>Company</button>
+    <button aria-pressed="false"><strong>Muukii</strong>Representative Member</button>
+  </main>
+  <footer>© Mu LLC</footer>
+  <script>
+    const rows = document.querySelectorAll('main button');
+    for (const row of rows) {
+      function highlight() {
+        for (const item of rows) item.setAttribute('aria-pressed', item === row);
+      }
+      row.addEventListener('focus', highlight);
+      row.addEventListener('click', highlight);
+      row.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse') highlight();
+      });
+    }
+  </script>
+</body>
+</html>
