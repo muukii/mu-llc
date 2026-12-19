@@ -1,8 +1,3 @@
-@font-face {
-  font-family: Circular;
-  font-weight: 700;
-  src: local("Circular-Bold"), local("Circular Bold"), local("CircularStd-Bold"), local("CircularXX-Bold");
-}
 * { box-sizing: border-box; }
 body {
   color-scheme: dark;
@@ -13,8 +8,8 @@ body {
   padding: 4svh 4vw;
   display: flex;
   flex-direction: column;
-  font: 700 clamp(16px, 1.65vw, 32px) Circular, "Avenir Next", Arial, sans-serif;
-  letter-spacing: -.035em;
+  font: 600 clamp(16px, 1.65vw, 32px) -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  letter-spacing: -.015em;
 }
 header { display: flex; justify-content: space-between; }
 main {
@@ -37,21 +32,22 @@ button {
 }
 button + button { flex-direction: row-reverse; }
 strong {
+  font-weight: 600;
   color: #f4f3eb;
   opacity: .4;
   font-size: min(18.5vw, 30svh);
   line-height: 1;
-  letter-spacing: -.06em;
+  letter-spacing: -.035em;
   white-space: nowrap;
 }
 button[aria-pressed=true] { color: inherit; }
 [aria-pressed=true] strong { opacity: 1; }
 [aria-pressed=true] strong span { opacity: .4; }
-footer { font-size: 16px; }
+footer { font-size: 16px; padding-block: 12px; }
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
   button, button + button { flex-direction: column; align-items: flex-start; }
   button + button { align-items: flex-end; }
-  button:first-child strong { margin-left: -.07em; }
+  button:first-child strong { margin-left: -.053em; }
   strong { font-size: 23vw; }
   main { gap: 12svh; }
 }
